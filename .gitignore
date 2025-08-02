@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+*.log
+npm-debug.log*
+
+# Build output
+dist/
+build/
+
+# Environment variables
+.env
+.env.local
+
+# Database files (development)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+data/claude_code.db
+data/elia_chat.db
+data/db_changes.jsonl
+
+# IDE/Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Test coverage
+coverage/
+
+# Temporary files
+*.tmp
+*.temp

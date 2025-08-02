@@ -1,0 +1,36 @@
+services:
+  cafe-db-sync:
+    build: .
+    container_name: cafe-db-sync
+    restart: unless-stopped
+    volumes:
+      - ~/.claude/projects:/claude-projects
+      - ~/.local/share/cafe-db:/data
+    environment:
+      - NODE_ENV=production
+    command: ["elia"]
+    ports:
+      - "3001:3001"
+    
+  # Optional: Run one-time sync
+  cafe-db-sync-once:
+    build: .
+    container_name: cafe-db-sync-once
+    volumes:
+      - ~/.claude/projects:/claude-projects
+      - ~/.local/share/cafe-db:/data
+    environment:
+      - NODE_ENV=production
+    command: ["sync"]
+    profiles: ["sync-once"]
+    
+  # Terminal client for testing
+  terminal-client:
+    build: .
+    container_name: cafe-terminal-client
+    depends_on:
+      - cafe-db-sync
+    environment:
+      - NODE_ENV=production
+    command: ["python3", "terminal_client.py", "http://cafe-db-sync:3001"]
+    profiles: ["client"]
